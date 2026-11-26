@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack — Smart Expense &amp; Budget Manager</title>
+  <meta name="description" content="FinTrack is a simple personal finance platform to track expenses, manage budgets, analyse spending, and reach savings goals.">
+  <style>
+    :root {
+      --navy: #0b1220;
+      --side: #101b33;
+      --navy-mid: #162444;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --electric: #3b82f6;
+      --sky: #60a5fa;
+      --sky-soft: #93c5fd;
+      --pale: #eff6ff;
+      --bg: #f5f8ff;
+      --white: #ffffff;
+      --ink: #172554;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --shadow: 0 8px 28px #1725540b;
+      --shadow-lg: 0 20px 50px #0b122026;
+      --radius-card: 16px;
+      --container: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Header & Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      flex-shrink: 0;
+    }
+
+    .brandmark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      color: #aebed8;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #dbeafe;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+      transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.34);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 13px;
+    }
+
+    .btn-lg {
+      padding: 13px 22px;
+      font-size: 15px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: #dbeafe;
+      border: 1px solid rgba(219, 234, 254, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(219, 234, 254, 0.38);
+      color: #ffffff;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 18px;
+      place-items: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--side);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 20px 20px;
+    }
+
+    .mobile-drawer.open {
+      display: grid;
+      gap: 6px;
+    }
+
+    .mobile-drawer a {
+      color: #dbeafe;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-drawer .btn {
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, var(--navy) 0%, var(--side) 58%, #172e63 100%);
+      color: #ffffff;
+      padding: 72px 0 84px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      right: -120px;
+      top: -180px;
+      box-shadow: 0 0 0 60px rgba(255, 255, 255, 0.02), 0 0 0 120px rgba(255, 255, 255, 0.015);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.14);
+      border: 1px solid rgba(147, 197, 253, 0.26);
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sky);
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.2vw, 48px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      color: #93c5fd;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #c7d7f0;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #9fb4d6;
+      font-size: 13px;
+    }
+
+    .hero-notes span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-notes svg {
+      color: var(--sky);
+      flex-shrink: 0;
+    }
+
+    /* Product Preview Card in Hero */
+    .preview-shell {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 18px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .preview-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preview-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--pale);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .preview-title strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .preview-title small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .preview-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+
+    .preview-tab {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 7px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preview-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .preview-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .kpi-box span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-box strong {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .kpi-box.is-pos strong { color: #047857; }
+    .kpi-box.is-exp strong { color: var(--ink); }
+
+    .preview-panel {
+      display: none;
+    }
+
+    .preview-panel.active {
+      display: block;
+    }
+
+    .mini-bars-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mini-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .mini-card-head strong {
+      font-weight: 800;
+    }
+
+    .mini-legend {
+      display: flex;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .mini-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 4px;
+      background: var(--sky-soft);
+    }
+
+    .mini-dot.exp {
+      background: var(--blue);
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 92px;
+      padding-top: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mini-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .mini-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 72px;
+    }
+
+    .mini-bar {
+      width: 11px;
+      border-radius: 4px 4px 0 0;
+      background: var(--sky-soft);
+    }
+
+    .mini-bar.exp {
+      background: var(--blue);
+    }
+
+    .mini-col span {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .mini-tx-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mini-tx {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+
+    .mini-tx-left strong {
+      display: block;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .mini-tx-left small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .amt-pos {
+      font-weight: 700;
+      color: #047857;
+    }
+
+    .amt-neg {
+      font-weight: 700;
+      color: #be123c;
+    }
+
+    .budget-item {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      margin-bottom: 10px;
+    }
+
+    .budget-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .budget-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .budget-meta span {
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: #edf2f8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .progress-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky), var(--blue));
+    }
+
+    .progress-fill.warn {
+      background: var(--amber);
+    }
+
+    .budget-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .insight-note {
+      display: flex;
+      gap: 10px;
+      padding: 11px 12px;
+      background: #f8fbff;
+      border: 1px solid #e6efff;
+      border-radius: 11px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .insight-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #dbeafe;
+      color: var(--blue-hover);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .insight-note p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    /* Section Base */
+    .section {
+      padding: 78px 0;
+    }
+
+    .section.white-band {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(25px, 3vw, 33px);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    /* Overview: What is FinTrack + The Problem */
+    .overview-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .intro-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .intro-points {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 11px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .intro-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--pale);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .problems-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .problems-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .problems-panel-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .problems-panel-head span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #be123c;
+      background: #fff1f2;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .problem-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .problem-item strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .problem-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Goal & Solution Split */
+    .goal-solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .pillar-card {
+      border-radius: var(--radius-card);
+      padding: 30px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .pillar-card.navy-card {
+      background: linear-gradient(135deg, var(--side), #162b56);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--pale);
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .navy-card .pillar-tag {
+      background: rgba(96, 165, 250, 0.16);
+      color: #bfdbfe;
+    }
+
+    .pillar-card h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .pillar-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .navy-card p {
+      color: #cbdaf6;
+    }
+
+    .pillar-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pillar-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .pillar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .navy-card .pillar-dot {
+      background: var(--sky);
+    }
+
+    /* Key Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: #bfdbfe;
+      box-shadow: 0 14px 32px rgba(23, 37, 84, 0.08);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--pale);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .feature-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .feature-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Workflow strip */
+    .workflow-strip {
+      margin-top: 34px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--side);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-item strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 3px;
+    }
+
+    .step-item span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .fact-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .fact-card strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .fact-card span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+
+    /* Closing CTA */
+    .cta-section {
+      padding: 20px 0 80px;
+    }
+
+    .cta-banner {
+      background: linear-gradient(115deg, var(--side), #1e3a8a 75%, var(--blue));
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 44px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-banner::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      right: 6%;
+      top: -140px;
+      box-shadow: 0 0 0 40px rgba(255, 255, 255, 0.04), 0 0 0 80px rgba(255, 255, 255, 0.025);
+      pointer-events: none;
+    }
+
+    .cta-copy {
+      max-width: 580px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-copy h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-copy p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 15px;
+    }
+
+    .cta-action {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 14px 24px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 10px 24px rgba(11, 18, 32, 0.25);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-white:hover {
+      background: var(--pale);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #9fb0cd;
+      padding: 34px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Dark Mode Support (matches index.html preference) */
+    body.dark {
+      --bg: #0b1220;
+      --white: #111c30;
+      --ink: #e5edff;
+      --muted: #9aabc8;
+      --line: #263650;
+      --pale: #172b4d;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    body.dark .section.white-band {
+      background: #0e1729;
+    }
+
+    body.dark .preview-shell,
+    body.dark .intro-card,
+    body.dark .problems-panel,
+    body.dark .pillar-card:not(.navy-card),
+    body.dark .feature-card,
+    body.dark .fact-card {
+      background: #111c30;
+      color: var(--ink);
+    }
+
+    body.dark .preview-tab.active {
+      background: #1a2a47;
+      color: #ffffff;
+    }
+
+    body.dark .insight-note {
+      background: #14223a;
+      border-color: #263650;
+    }
+
+    body.dark .problems-panel-head span {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+    }
+
+    body.dark .kpi-box.is-pos strong,
+    body.dark .amt-pos {
+      color: #34d399;
+    }
+
+    body.dark .amt-neg {
+      color: #fb7185;
+    }
+
+    /* Subtle Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .feature-card, .btn-white { transition: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .overview-layout,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 36px 32px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: grid;
+      }
+
+      .hero {
+        padding: 52px 0 64px;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      .problem-grid,
+      .goal-solution-grid,
+      .features-grid,
+      .workflow-strip,
+      .about-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand" aria-label="FinTrack Home">
+        <span class="brandmark">F</span>
+        <span>FINTRACK</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="index.html">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" type="button" title="Toggle light or dark theme" aria-label="Toggle theme">☾</button>
+        <a href="index.html" class="btn btn-sm">Explore Dashboard →</a>
+        <button class="mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#overview">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="index.html">Dashboard</a>
+      <a href="index.html" class="btn">Explore Dashboard →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            FinTrack — Smart Expense &amp; Budget Manager
+          </div>
+          <h1>See where your money goes, <span>without the clutter.</span></h1>
+          <p class="hero-lead">
+            FinTrack is a simple personal finance platform that brings your daily expenses, category budgets, spending analytics, and savings goals into one clean workspace.
+          </p>
+          <div class="hero-actions">
+            <a href="index.html" class="btn btn-lg">Explore Dashboard →</a>
+            <a href="#overview" class="btn-ghost">How FinTrack helps</a>
+          </div>
+          <div class="hero-notes">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Runs instantly in your browser
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              No account or bank login needed
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              INR, USD &amp; EUR support
+            </span>
+          </div>
+        </div>
+
+        <!-- Product Preview mirroring index.html -->
+        <div class="preview-shell" aria-label="Interactive preview of the FinTrack dashboard">
+          <div class="preview-top">
+            <div class="preview-title">
+              <div class="preview-badge">F</div>
+              <div>
+                <strong>Personal Workspace</strong>
+                <small>Live snapshot preview</small>
+              </div>
+            </div>
+            <div class="preview-tabs" role="tablist" aria-label="Preview view">
+              <button class="preview-tab active" type="button" data-tab="summary" role="tab" aria-selected="true">Summary</button>
+              <button class="preview-tab" type="button" data-tab="budgets" role="tab" aria-selected="false">Budgets</button>
+            </div>
+          </div>
+
+          <div class="preview-kpis">
+            <div class="kpi-box">
+              <span>Net balance</span>
+              <strong class="num" id="pv-balance">₹17,582</strong>
+            </div>
+            <div class="kpi-box is-pos">
+              <span>Income</span>
+              <strong class="num" id="pv-income">₹26,500</strong>
+            </div>
+            <div class="kpi-box is-exp">
+              <span>Expenses</span>
+              <strong class="num" id="pv-expense">₹8,918</strong>
+            </div>
+          </div>
+
+          <div class="preview-panel active" id="panel-summary">
+            <div class="mini-bars-card">
+              <div class="mini-card-head">
+                <strong>Income vs Expenses</strong>
+                <div class="mini-legend">
+                  <span><i class="mini-dot"></i>Income</span>
+                  <span><i class="mini-dot exp"></i>Expenses</span>
+                </div>
+              </div>
+              <div class="mini-bars" aria-hidden="true">
+                <div class="mini-col"><div class="mini-pair"><div class="mini-bar" style="height:58%"></div><div class="mini-bar exp" style="height:40%"></div></div><span>Jul</span></div>
+                <div class="mini-col"><div class="mini-pair"><div class="mini-bar" style="height:64%"></div><div class="mini-bar exp" style="height:46%"></div></div><span>Aug</span></div>
+                <div class="mini-col"><div class="mini-pair"><div class="mini-bar" style="height:60%"></div><div class="mini-bar exp" style="height:38%"></div></div><span>Sep</span></div>
+                <div class="mini-col"><div class="mini-pair"><div class="mini-bar" style="height:75%"></div><div class="mini-bar exp" style="height:52%"></div></div><span>Oct</span></div>
+                <div class="mini-col"><div class="mini-pair"><div class="mini-bar" style="height:92%"></div><div class="mini-bar exp" style="height:34%"></div></div><span>Nov</span></div>
+              </div>
+            </div>
+
+            <div class="mini-tx-list">
+              <div class="mini-tx">
+                <div class="mini-tx-left">
+                  <strong>Groceries</strong>
+                  <small>Groceries · UPI</small>
+                </div>
+                <span class="amt-neg num">−₹850</span>
+              </div>
+              <div class="mini-tx">
+                <div class="mini-tx-left">
+                  <strong>Freelance design</strong>
+                  <small>Freelancing · Bank Transfer</small>
+                </div>
+                <span class="amt-pos num">+₹2,500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel" id="panel-budgets">
+            <div class="budget-item">
+              <div class="budget-meta">
+                <strong>Food &amp; Dining</strong>
+                <span class="num">₹2,680 / ₹3,500</span>
+              </div>
+              <div class="progress-track"><span class="progress-fill warn" style="width:77%"></span></div>
+              <div class="budget-note">Approaching limit · ₹820 remaining</div>
+            </div>
+
+            <div class="budget-item">
+              <div class="budget-meta">
+                <strong>Education</strong>
+                <span class="num">₹4,359 / ₹6,000</span>
+              </div>
+              <div class="progress-track"><span class="progress-fill" style="width:72%"></span></div>
+              <div class="budget-note">₹1,641 remaining this month</div>
+            </div>
+
+            <div class="insight-note">
+              <div class="insight-ico">✧</div>
+              <div>
+                <strong>Smart insight</strong>
+                <p>Food &amp; Dining is at 77% of your monthly limit. Keep an eye on upcoming cafe visits.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview: What is FinTrack, The Problem, Goal & Solution -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Overview</span>
+          <h2>Built for everyday financial clarity</h2>
+          <p>Managing personal money shouldn't feel like maintaining a complex accounting sheet. FinTrack gives you a calm, structured picture of what comes in and what goes out.</p>
+        </div>
+
+        <div class="overview-layout">
+          <div class="intro-card reveal">
+            <h3>What is FinTrack?</h3>
+            <p>
+              <strong>FinTrack</strong> is a simple, browser-based personal finance platform designed to help students, freelancers, and everyday earners stay on top of their money.
+            </p>
+            <p>
+              Instead of scattering notes across apps or guessing how much is left before payday, you get one organized space to record transactions, watch category limits, and build steady savings habits.
+            </p>
+            <ul class="intro-points">
+              <li>
+                <span class="check-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Log income and expenses in seconds by category and payment method
+              </li>
+              <li>
+                <span class="check-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                See monthly cash flow and category shares at a single glance
+              </li>
+              <li>
+                <span class="check-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Track realistic budgets and savings milestones side by side
+              </li>
+            </ul>
+          </div>
+
+          <div class="problems-panel reveal">
+            <div class="problems-panel-head">
+              <h3>The Problem We Solve</h3>
+              <span>Why money feels elusive</span>
+            </div>
+            <div class="problem-grid">
+              <div class="problem-item">
+                <strong>Untracked daily expenses</strong>
+                <p>Small UPI transfers, snacks, and quick rides add up silently when there is no habit of logging them.</p>
+              </div>
+              <div class="problem-item">
+                <strong>Poor budget management</strong>
+                <p>Without clear monthly category limits, it's hard to tell when casual spending starts eating into essentials.</p>
+              </div>
+              <div class="problem-item">
+                <strong>Unnecessary spending</strong>
+                <p>Impulse purchases feel harmless in the moment when you can't see their combined impact on your balance.</p>
+              </div>
+              <div class="problem-item">
+                <strong>Unclear money flow</strong>
+                <p>Long bank statements show dates and amounts, not meaningful patterns or where your money actually went.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="goal-solution-grid">
+          <div class="pillar-card reveal">
+            <span class="pillar-tag">Our Goal</span>
+            <h3>Turn awareness into better money habits</h3>
+            <p>
+              We want personal finance to feel approachable. When checking your numbers takes less than a minute, staying mindful becomes natural rather than a chore.
+            </p>
+            <ul class="pillar-list">
+              <li><span class="pillar-dot"></span>Make daily financial tracking effortless and quick</li>
+              <li><span class="pillar-dot"></span>Improve awareness of recurring habits and category spikes</li>
+              <li><span class="pillar-dot"></span>Encourage steady saving toward meaningful personal goals</li>
+            </ul>
+          </div>
+
+          <div class="pillar-card navy-card reveal">
+            <span class="pillar-tag">Our Solution</span>
+            <h3>One connected platform for your finances</h3>
+            <p>
+              Every transaction you enter immediately updates your balance, charts, budget progress bars, and smart insights — no manual recalculations required.
+            </p>
+            <ul class="pillar-list">
+              <li><span class="pillar-dot"></span>Track and filter every income and expense record</li>
+              <li><span class="pillar-dot"></span>Manage category budgets with automatic threshold alerts</li>
+              <li><span class="pillar-dot"></span>Analyse spending trends and monitor savings goals</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="section white-band" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Key Features</span>
+          <h2>Everything you need in one workspace</h2>
+          <p>Each module in FinTrack works together automatically so you spend less time organizing data and more time making confident decisions.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V3"/><path d="m3 7 4-4 4 4"/><path d="M17 3v18"/><path d="m13 17 4 4 4-4"/></svg>
+            </div>
+            <h3>Expense Tracking</h3>
+            <p>Record expenses and income with title, category, date, and payment mode (UPI, Card, Cash, or Bank Transfer). Search and filter anytime.</p>
+            <span class="feature-meta">Quick add, edit &amp; filters</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            </div>
+            <h3>Budget Management</h3>
+            <p>Set monthly category spending limits for areas like Food &amp; Dining or Shopping. Visual progress bars warn you at 75%, 90%, and 100%.</p>
+            <span class="feature-meta">Automatic limit alerts</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>Spending Analytics</h3>
+            <p>Compare 6-month income versus expenses, see your daily average spend, and inspect category shares through clean bar and donut charts.</p>
+            <span class="feature-meta">Cash flow &amp; category views</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/></svg>
+            </div>
+            <h3>Smart Insights</h3>
+            <p>Get clear, rule-based observations drawn directly from your transactions — highlighting your top category, monthly shifts, and budget warnings.</p>
+            <span class="feature-meta">Transparent calculations</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <h3>Savings Goals</h3>
+            <p>Create dedicated targets like an emergency fund, new laptop, or trip. Log incremental savings and watch completion progress grow.</p>
+            <span class="feature-meta">Target dates &amp; milestones</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </div>
+            <h3>Financial Reports</h3>
+            <p>Review monthly transaction summaries, print clean statements directly from your browser, or export filtered records to CSV in one click.</p>
+            <span class="feature-meta">CSV export &amp; print-ready</span>
+          </article>
+        </div>
+
+        <div class="workflow-strip reveal">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>Add a transaction</strong>
+              <span>Log an expense or income item in seconds with category and payment type.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>See your picture update</strong>
+              <span>Balances, 6-month charts, and category budgets recalculate right away.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>Review &amp; adjust</strong>
+              <span>Use insights, savings goals, and CSV reports to keep your month on track.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="section-label">About FinTrack</span>
+          <h2 style="margin:0 0 14px; font-size: clamp(25px, 3vw, 32px); line-height: 1.22; letter-spacing: -0.025em; font-weight: 800;">
+            Designed to keep personal finance honest and straightforward
+          </h2>
+          <p>
+            Most finance tools either lock basic features behind subscriptions or overwhelm you with complex investment dashboards when all you want is a reliable way to manage monthly spending.
+          </p>
+          <p>
+            FinTrack focuses on the fundamentals that actually change day-to-day habits: clear expense records, sensible category budgets, transparent rule-based insights, and tangible savings goals. Your data stays locally in your browser with zero setup, instant currency switching (INR, USD, EUR), and light or dark mode.
+          </p>
+        </div>
+
+        <div class="about-facts reveal">
+          <div class="fact-card">
+            <strong>6 Modules</strong>
+            <span>Dashboard, Transactions, Analytics, Budgets, Insights &amp; Goals working together.</span>
+          </div>
+          <div class="fact-card">
+            <strong>100% Local</strong>
+            <span>Saved in your browser via localStorage — no external sign-ups or bank credentials required.</span>
+          </div>
+          <div class="fact-card">
+            <strong>3 Currencies</strong>
+            <span>Switch cleanly between Indian Rupee (₹), US Dollar ($), and Euro (€) anytime.</span>
+          </div>
+          <div class="fact-card">
+            <strong>1-Click CSV</strong>
+            <span>Export filtered monthly reports or print clean summaries whenever you need them.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-copy">
+            <h2>Ready to see your finances clearly?</h2>
+            <p>Open the live FinTrack dashboard with preloaded demo data — add a transaction, test a budget, or explore your spending breakdown right away.</p>
+          </div>
+          <div class="cta-action">
+            <a href="index.html" class="btn-white">Explore Dashboard →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="brandmark" style="width:28px; height:28px; font-size:13px; border-radius:8px;">F</span>
+        <span><strong style="color:#ffffff;">FinTrack</strong> — Smart Expense &amp; Budget Manager</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="index.html">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+
+    // Sync dark theme preference with existing FinTrack dashboard
+    if (localStorage.getItem('fintrack_dark') === 'true') {
+      document.body.classList.add('dark');
+    }
+
+    $('#themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('fintrack_dark', document.body.classList.contains('dark'));
+    });
+
+    // Mobile drawer toggle
+    const mobileBtn = $('#mobileMenuBtn');
+    const mobileDrawer = $('#mobileDrawer');
+
+    mobileBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    $$('#mobileDrawer a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Hero preview tab switch
+    $$('.preview-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        $$('.preview-tab').forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        $$('.preview-panel').forEach((panel) => {
+          panel.classList.toggle('active', panel.id === 'panel-' + target);
+        });
+      });
+    });
+
+    // Subtle scroll reveal
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+      $$('.reveal').forEach((el) => revealObserver.observe(el));
+    } else {
+      $$('.reveal').forEach((el) => el.classList.add('visible'));
+    }
+
+    // Highlight active section in navbar
+    const sectionLinks = $$('.nav-links a[href^="#"]');
+    const sections = sectionLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              sectionLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+      sections.forEach((sec) => navObserver.observe(sec));
+    }
+  </script>
+</body>
+</html>
